@@ -1,52 +1,196 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-
-    <title>Home</title>
-
-  </head>
-
-  <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <a class="navbar-brand" href="index.html">Amanur Rahman</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="education.html">Educational Background</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="competitive_programming.html">Competitive Programming</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="skills_projects.html">Skills and Projects</a>
-          </li>
-        </ul>
-      </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amanur Rahman · Software Engineer</title>
+  <meta name="description" content="Amanur Rahman, software engineer in Dublin. A career timeline you can travel through, from Sylhet to Dublin.">
+  <meta property="og:title" content="Amanur Rahman · Software Engineer">
+  <meta property="og:description" content="A career timeline you can travel through, from Sylhet to Dublin.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#141a16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 6h48v28c0 14-12 21-24 26C20 55 8 48 8 34z' fill='%232f4a38' stroke='%23ece5d3' stroke-width='4'/%3E%3Cpath d='M18 42 32 14l14 28h-8l-6-13-6 13z' fill='%23ece5d3'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#start" data-go="0">Amanur Rahman</a>
+    <nav aria-label="Site">
+      <button type="button" id="open-map" class="js-only">Map</button>
+      <button type="button" id="toggle-play" class="js-only">Play</button>
+      <button type="button" id="toggle-read" class="js-only" aria-pressed="false">Read</button>
+      <a class="gh" href="https://github.com/aaman007" rel="me noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aaman007" rel="me noopener">LinkedIn</a>
     </nav>
+  </header>
 
+  <!-- The journey (needs JavaScript) -->
+  <div class="stage" id="stage" hidden>
+    <canvas id="world" role="img" aria-label="A cloaked scout travels on cables from a walled town, through a giant forest, over three walls, across the sea to Dublin and on."></canvas>
+    <div class="veil" id="veil" aria-hidden="true"></div>
 
-    <div class="container mt-4">
-      Hello! <br><br>
-      I am Amanur Rahman. I am a final year under-graduate student from Metropolitan University, Sylhet.
-     </div>
+    <section class="title" id="title" aria-label="Introduction">
+      <p class="name">Amanur <br>Rahman</p>
+      <p class="say">I'm a software engineer based in Dublin. I have more than six years of professional experience in backend development, and I've worked on distributed systems.</p>
+      <p class="actions">
+        <button type="button" class="btn" data-go="1">Set out</button>
+        <button type="button" class="btn quiet" data-play>Fight titans</button>
+        <button type="button" class="btn quiet" data-read>Just read</button>
+      </p>
+    </section>
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  </body>
+    <section class="panel" id="panel" aria-label="Current stop">
+      <div class="panel-body" id="panel-body" aria-live="polite"></div>
+      <div class="panel-nav">
+        <button type="button" class="btn quiet" id="prev">Back</button>
+        <button type="button" class="btn" id="next">Next</button>
+      </div>
+    </section>
+
+    <section class="fight" id="fight" aria-label="Titan fight" hidden>
+      <p class="fight-note" id="fight-note" aria-live="polite"></p>
+      <p class="fight-state"><span id="hearts"></span><span id="foes"></span></p>
+      <div class="fight-actions">
+        <button type="button" class="btn" id="strike">Strike</button>
+        <button type="button" class="btn quiet" id="skip">Skip fight</button>
+      </div>
+    </section>
+
+    <p class="cue" id="cue"></p>
+
+    <div class="pads">
+      <button type="button" id="pad-left" aria-label="Travel back (hold)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button type="button" id="pad-right" aria-label="Travel forward (hold)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+
+  <dialog class="map" id="map" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title">Where to?</h2>
+      <button type="button" class="btn quiet" id="close-map">Close</button>
+    </div>
+    <div class="map-sheet" id="map-sheet"></div>
+    <ol class="map-list" id="map-list"></ol>
+  </dialog>
+
+  <!-- All content. Shown as a plain page without JavaScript or in the Read view; the journey reads from it. -->
+  <main id="content" class="story">
+
+    <article class="region" id="start" data-short="Start" data-years="">
+      <h1>Hi, I'm Amanur.</h1>
+      <p class="lead">I'm a software engineer based in Dublin. I have more than six years of professional experience in backend development, and I've worked on distributed systems.</p>
+      <p>This site is a timeline, not a resume. The details are on <a href="https://www.linkedin.com/in/aaman007" rel="me noopener">LinkedIn</a>.</p>
+    </article>
+
+    <article class="region" id="university" data-short="University" data-years="2016 – 2021">
+      <p class="when">2016 – 2021 · Sylhet, Bangladesh</p>
+      <h2>Metropolitan University</h2>
+      <p class="org">Bachelor of Science, Computer Science and Engineering</p>
+      <p>I did my bachelor's degree in Computer Science and Engineering here, and graduated with a CGPA of 3.93 out of 4.0. Alongside my coursework, I spent nearly all four years on competitive programming.</p>
+    </article>
+
+    <article class="region" id="competitive-programming" data-short="Competitive Programming" data-years="2016 – 2020">
+      <p class="when">Sep 2016 – Jul 2020 · Sylhet, Bangladesh</p>
+      <h2>Competitive programming</h2>
+      <p class="org">Not a job, but most of my free time</p>
+      <p>I solved 3,000+ algorithms and data structures problems across online judges, competed in 500+ online contests, and took part in 20+ onsite contests, including two National Collegiate Programming Contests and two ICPC Dhaka Regionals. I enjoyed every bit of it.</p>
+      <p>Champion at the Intra MU and MU Tech Fest junior contests in 2017, and 23rd at SUB IUPC 2019. I'm <a href="https://codeforces.com/profile/Decayed" rel="noopener">Decayed</a> on Codeforces.</p>
+    </article>
+
+    <article class="region" id="liilab" data-short="LiiLab" data-years="2020 – 2021">
+      <p class="when">May 2020 – Aug 2021 · Sylhet, Bangladesh</p>
+      <h2>LiiLab</h2>
+      <p class="org">Software Engineer, Backend</p>
+      <p>Part of the core backend team. I worked on multiple backend services from ideation to deployment and maintenance, and occasionally on the frontend.</p>
+      <p>Over 100K job seekers used our platform to prepare for the most popular job exam in Bangladesh, and over 2M users used our social media content promotion application.</p>
+      <p class="stack">Python, Django, Go, React, PostgreSQL, Redis</p>
+    </article>
+
+    <article class="region" id="optimizely" data-short="Optimizely" data-years="2022">
+      <p class="when">Jan 2022 – Oct 2022 · Dhaka, Bangladesh</p>
+      <h2>Optimizely</h2>
+      <p class="org">Software Engineer I · API and Integrations</p>
+      <p>Worked on the Content Marketing Platform. I delivered public APIs and webhooks that let customers integrate with other platforms and streamline their content publishing, and worked on several built-in publishing integrations.</p>
+      <p class="stack">Python, Flask, FastAPI, TypeScript, MongoDB, Kubernetes</p>
+    </article>
+
+    <article class="region" id="moving" data-short="Moving to Dublin" data-rail="Moving" data-years="November 2022">
+      <p class="when">November 2022 · Dublin, Ireland</p>
+      <h2>Moving to Dublin</h2>
+      <p class="org">Joined Google</p>
+      <p>A new country and a new company at the same time. Dublin has been home since.</p>
+    </article>
+
+    <article class="region" id="google-change-management" data-short="Google: Change Mgmt" data-rail="Change Mgmt" data-years="2022 – 2025">
+      <p class="when">Nov 2022 – Mar 2025 · Dublin, Ireland</p>
+      <h2>Google · Cloud Change Management</h2>
+      <p class="org">Software Engineer II/III · GCP Reliability</p>
+      <p>Worked on making Google Cloud and related infrastructure more reliable by de-risking services and designing safer change management and change supervision processes. I helped critical service teams choose suitable release processes, and implemented central safeguards in the systems that roll out changes.</p>
+      <p class="stack">Go, Python, Spanner, Dataflow, BigQuery</p>
+    </article>
+
+    <article class="region" id="google-network-modeling" data-short="Google: Network Modeling" data-rail="Network Modeling" data-years="2025 – 2026">
+      <p class="when">Mar 2025 – Nov 2026 · Dublin, with a team in Sunnyvale</p>
+      <h2>Google · Network Modeling Infrastructure</h2>
+      <p class="org">Software Engineer III</p>
+      <p>My team managed the network modeling infrastructure, a core part of Google's intent-driven network. It represents Google's various networks as graphs with millions of nodes and edges. I led the sovereign cloud work.</p>
+      <p>Most of the team sat in Sunnyvale, eight hours behind, with a few of us in Dublin. I left in November 2026.</p>
+      <p class="stack">C++, Go, Spanner, Pub/Sub, gRPC</p>
+    </article>
+
+    <article class="region" id="next" data-short="What's next" data-years="Now">
+      <p class="when">Now</p>
+      <h2>The road ahead</h2>
+      <p class="org">Open to new roles</p>
+      <p>I'm looking at early-to-mid stage companies where I can own problems end to end, especially distributed systems ones. I'm also open to research opportunities (corporate, Master's or PhD) in niche problem areas.</p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/aaman007" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/aaman007" rel="me noopener">GitHub</a></li>
+        <li><a href="mailto:aaman.sunny007@gmail.com">aaman.sunny007@gmail.com</a></li>
+      </ul>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <p>Fan-made homage to Attack on Titan. Not affiliated with it. Everything here is drawn in code.</p>
+  </footer>
+
+  <!-- Plain scripts, in dependency order, so the page also works straight from a file -->
+  <script src="assets/js/core/maths.js"></script>
+  <script src="assets/js/core/pen.js"></script>
+  <script src="assets/js/world/track.js"></script>
+  <script src="assets/js/world/light.js"></script>
+  <script src="assets/js/figures/colossus.js"></script>
+  <script src="assets/js/figures/titan.js"></script>
+  <script src="assets/js/figures/people.js"></script>
+  <script src="assets/js/scenery/sea.js"></script>
+  <script src="assets/js/figures/scout.js"></script>
+  <script src="assets/js/scenery/plants.js"></script>
+  <script src="assets/js/scenery/buildings.js"></script>
+  <script src="assets/js/scenery/walls.js"></script>
+  <script src="assets/js/scenery/signs.js"></script>
+  <script src="assets/js/backdrops/layers.js"></script>
+  <script src="assets/js/backdrops/bangladesh.js"></script>
+  <script src="assets/js/backdrops/ireland.js"></script>
+  <script src="assets/js/fight/body.js"></script>
+  <script src="assets/js/fight/titan.js"></script>
+  <script src="assets/js/fight/flyer.js"></script>
+  <script src="assets/js/fight/fight.js"></script>
+  <script src="assets/js/fight/rig.js"></script>
+  <script src="assets/js/fight/residents.js"></script>
+  <script src="assets/js/fight/effects.js"></script>
+  <script src="assets/js/fight/view.js"></script>
+  <script src="assets/js/world/ground.js"></script>
+  <script src="assets/js/world/draw.js"></script>
+  <script src="assets/js/app/state.js"></script>
+  <script src="assets/js/app/panel.js"></script>
+  <script src="assets/js/app/travel.js"></script>
+  <script src="assets/js/app/play.js"></script>
+  <script src="assets/js/app/input.js"></script>
+  <script src="assets/js/app/map.js"></script>
+  <script src="assets/js/app/main.js"></script>
+</body>
 </html>
